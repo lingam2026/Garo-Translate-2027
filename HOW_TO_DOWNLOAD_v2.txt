@@ -1,0 +1,35 @@
+Smart Translator AI - Real v2.0 APK Download Instructions
+==========================================================
+
+বাংলা (Bengali):
+---------------
+এখানে থাকা পুরনো 19 MB "app-debug.apk" (versionCode=1, v1.0) ফাইলটি মুছে ফেলা হয়েছে।
+Google AI Studio-এর File Explorer বড় APK (>25 MB) ফাইল পুরনো স্ন্যাপশট থেকে রিস্টোর করে ফেলে,
+তাই এখানে কপি করলেও পুরনো v1.0 ফাইলটাই ডাউনলোড হচ্ছিল।
+
+আসল নতুন v2.0 (versionCode=2, ~47 MB) APK ডাউনলোড করার সঠিক উপায়:
+1. উপরের ডানদিকে "Export" / Settings মেনু থেকে "Download APK" (অথবা "Export as ZIP") ব্যবহার করুন।
+2. ZIP ডাউনলোড করলে তার ভেতর থেকে নিন:
+   - .build-outputs/app-debug.apk   (অথবা)
+   - app/build/outputs/apk/debug/app-debug.apk
+3. ফোনে পুরনো Smart Translator আনইনস্টল করে নতুনটি ইনস্টল করুন।
+4. নতুন v2.0 অ্যাপের ভেতরে যা দেখবেন:
+   - উপরের বারে Dictionary (বই) আইকন এবং সবুজ "Online" ব্যাজ
+   - Input বক্সে "Select All" বাটন
+   - FROM: Bengali  ->  TO: Lyngngam (...)
+   - History & Favorites (স্টার আইকনসহ)
+   - Key Settings-এ "Check API Health" বাটন এবং নিচে "App Version: v2.0 (Build 2)"
+
+English:
+--------
+The stale 19 MB app-debug.apk (versionCode=1, versionName=1.0, missing ACCESS_NETWORK_STATE
+and all v2.0 features) has been deleted from this folder because AI Studio's workspace
+snapshot was reverting large APK files inside APK_DOWNLOAD/ back to the old 19 MB copy.
+
+To download the real v2.0 debug APK (versionCode=2, versionName=2.0, ~47 MB):
+- Use AI Studio's top-right Export / Settings menu to generate/download the APK directly, OR
+- Export the project as a ZIP and use:
+  .build-outputs/app-debug.apk
+  or app/build/outputs/apk/debug/app-debug.apk
+- Uninstall the old v1.0 app from your phone before installing v2.0.
+- Confirm inside Key Settings that it displays: App Version: v2.0 (Build 2).
