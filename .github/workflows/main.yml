@@ -1,5 +1,4 @@
-name": "name: Build Smart Translator Debug APK
-
+name: Build Smart Translator Debug APK
 on:
   push:
     branches: [ main, master ]
