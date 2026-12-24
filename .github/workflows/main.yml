@@ -1,1 +1,84 @@
-name": "Smart Translator", "description": "Smart Voice & Text Translator from Bengali to Hindi, Khasi, Garo (Achik), English, Chakma, Nepali, and Simplified Chinese with voice typing and one-click copy.", "requestFramePermissions": [], "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"] }
+name": "name: Build Smart Translator Debug APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Build v2.0 Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare gradlew, .env, and debug keystore
+        run: |
+          if [ ! -f app/build.gradle.kts ] || [ ! -f gradlew ]; then
+            echo "ERROR: Full Android project is missing from this branch (use AI Studio GitHub Sync to push all files)."
+            ls -la
+            exit 1
+          fi
+          chmod +x gradlew
+          if [ ! -f .env ] && [ -f .env.example ]; then
+            cp .env.example .env
+          fi
+          if [ ! -f debug.keystore ]; then
+            if [ -f debug.keystore.base64 ]; then
+              tr -d '\r\n' < debug.keystore.base64 | base64 -d > debug.keystore
+              echo "Decoded debug.keystore from debug.keystore.base64"
+            else
+              keytool -genkeypair -v \
+                -keystore debug.keystore \
+                -storepass android \
+                -alias androiddebugkey \
+                -keypass android \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=Android Debug,O=Android,C=US"
+              echo "Generated fresh debug.keystore"
+            fi
+          fi
+
+      - name: Build Debug APK
+        run: |
+          ./gradlew :app:assembleDebug --stacktrace --no-daemon
+
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p out-apk
+          cp app/build/outputs/apk/debug/app-debug.apk out-apk/SmartTranslator-v2.0-debug.apk
+          ls -lh out-apk/SmartTranslator-v2.0-debug.apk
+
+      - name: Upload SmartTranslator v2.0 Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartTranslator-v2.0-debug-apk
+          path: out-apk/SmartTranslator-v2.0-debug.apk
+          if-no-files-found: error
+          retention-days: 30
